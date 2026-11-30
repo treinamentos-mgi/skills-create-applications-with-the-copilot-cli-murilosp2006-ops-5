@@ -12,16 +12,30 @@
  * Exemplo: node src/calculator.js add 2 3  ->  5
  */
 
+function addition(a, b) {
+  return a + b;
+}
+
+function subtraction(a, b) {
+  return a - b;
+}
+
+function multiplication(a, b) {
+  return a * b;
+}
+
+function division(a, b) {
+  if (b === 0) {
+    throw new Error('Divisão por zero não é permitida.');
+  }
+  return a / b;
+}
+
 const operations = {
-  add: (a, b) => a + b,
-  subtract: (a, b) => a - b,
-  multiply: (a, b) => a * b,
-  divide: (a, b) => {
-    if (b === 0) {
-      throw new Error('Divisão por zero não é permitida.');
-    }
-    return a / b;
-  },
+  add: addition,
+  subtract: subtraction,
+  multiply: multiplication,
+  divide: division,
 };
 
 function calculate(operation, a, b) {
@@ -56,4 +70,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { calculate };
+module.exports = { calculate, addition, subtraction, multiplication, division };
