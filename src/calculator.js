@@ -31,6 +31,24 @@ function division(a, b) {
   return a / b;
 }
 
+function modulo(a, b) {
+  if (b === 0) {
+    throw new Error('Módulo por zero não é permitido.');
+  }
+  return a % b;
+}
+
+function power(base, exponent) {
+  return base ** exponent;
+}
+
+function squareRoot(n) {
+  if (n < 0) {
+    throw new Error('Não é possível calcular a raiz quadrada de um número negativo.');
+  }
+  return Math.sqrt(n);
+}
+
 const operations = {
   add: addition,
   subtract: subtraction,
@@ -70,4 +88,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { calculate, addition, subtraction, multiplication, division };
+module.exports = { calculate, addition, subtraction, multiplication, division, modulo, power, squareRoot };

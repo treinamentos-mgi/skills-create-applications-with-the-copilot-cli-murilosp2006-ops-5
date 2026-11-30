@@ -1,6 +1,6 @@
 const path = require('path');
 const { spawnSync } = require('child_process');
-const { calculate } = require('../calculator');
+const { calculate, modulo, power, squareRoot } = require('../calculator');
 
 const CLI = path.join(__dirname, '..', 'calculator.js');
 const run = (...args) => spawnSync('node', [CLI, ...args], { encoding: 'utf8' });
@@ -36,6 +36,41 @@ describe('division', () => {
   });
   test('0 / 0 lança erro', () => {
     expect(() => calculate('divide', 0, 0)).toThrow('Divisão por zero');
+  });
+});
+
+describe('modulo', () => {
+  test('5 % 2 = 1', () => expect(modulo(5, 2)).toBe(1));
+  test('divisão exata resulta em 0', () => expect(modulo(10, 5)).toBe(0));
+  test('dividendo menor que divisor', () => expect(modulo(2, 5)).toBe(2));
+  test('dividendo negativo mantém o sinal', () => expect(modulo(-5, 2)).toBe(-1));
+  test('decimais', () => expect(modulo(5.5, 2)).toBe(1.5));
+  test('módulo por zero lança erro', () => {
+    expect(() => modulo(5, 0)).toThrow('Módulo por zero');
+  });
+});
+
+describe('power', () => {
+  test('2 ^ 3 = 8', () => expect(power(2, 3)).toBe(8));
+  test('expoente zero resulta em 1', () => expect(power(5, 0)).toBe(1));
+  test('0 ^ 0 = 1', () => expect(power(0, 0)).toBe(1));
+  test('expoente negativo', () => expect(power(2, -2)).toBe(0.25));
+  test('base negativa', () => expect(power(-2, 3)).toBe(-8));
+  test('expoente fracionário (raiz)', () => expect(power(9, 0.5)).toBe(3));
+  test('overflow resulta em Infinity', () => expect(power(10, 1000)).toBe(Infinity));
+});
+
+describe('squareRoot', () => {
+  test('√16 = 4', () => expect(squareRoot(16)).toBe(4));
+  test('√0 = 0', () => expect(squareRoot(0)).toBe(0));
+  test('√1 = 1', () => expect(squareRoot(1)).toBe(1));
+  test('resultado decimal', () => expect(squareRoot(2)).toBeCloseTo(1.41421356, 7));
+  test('número decimal', () => expect(squareRoot(2.25)).toBe(1.5));
+  test('número negativo lança erro', () => {
+    expect(() => squareRoot(-1)).toThrow('número negativo');
+  });
+  test('negativo grande lança erro', () => {
+    expect(() => squareRoot(-16)).toThrow('número negativo');
   });
 });
 
